@@ -1,0 +1,24 @@
+test images: 66 (Roboflow test split, never used for training or threshold choice)
+slouch threshold (from val): 0.90
+accuracy: 0.9545
+slouch_recall: 0.9032
+slouch_precision: 1.0000
+latency_ms_per_image_cpu: 47.6
+
+confusion matrix (rows=GT, cols=PRED) slouch upright
+  slouch   28    3
+ upright    0   35
+
+              precision    recall  f1-score   support
+
+      slouch     1.0000    0.9032    0.9492        31
+     upright     0.9211    1.0000    0.9589        35
+
+    accuracy                         0.9545        66
+   macro avg     0.9605    0.9516    0.9540        66
+weighted avg     0.9581    0.9545    0.9543        66
+
+errors: 3 (saved up to 12 in docs/errors/)
+docs/errors/err01_slouch_as_upright.jpg <- posture-260-_jpg.rf.558fd84a3a3b126b8f0c14ee04590fd4.jpg
+docs/errors/err02_slouch_as_upright.jpg <- posture-952-_jpg.rf.b564fc5ddb8128d1b2d26725ea335b9e.jpg
+docs/errors/err03_slouch_as_upright.jpg <- posture-456-_jpg.rf.eb20344c4be50160d4711d5613e1e075.jpg

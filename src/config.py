@@ -23,14 +23,13 @@ AUTHOR_NAME = "Nguyễn Khắc Bào"
 STUDENT_ID = "2A202604072"
 APP_NAME = "PostureGuard"
 
-# Canonical class order matching torchvision ImageFolder alphabetical sorting:
-# 0: away       -> rời ghế / không có người trước màn hình
-# 1: slouch     -> cúi sát màn hình / gù lưng / nghiêng lệch vai mạnh
-# 2: upright    -> ngồi thẳng lưng, khoảng cách mắt - màn hình hợp lý
-CLASS_NAMES: tuple[str, ...] = ("away", "slouch", "upright")
+# Canonical class order matching torchvision ImageFolder alphabetical sorting.
+# Public dataset (Roboflow, CC BY 4.0) only has two posture classes:
+# 0: slouch   -> bad_posture  (gù lưng / cúi người / ngả sai)
+# 1: upright  -> good_posture (ngồi thẳng lưng)
+CLASS_NAMES: tuple[str, ...] = ("slouch", "upright")
 CLASS_LABELS_VI: dict[str, str] = {
-    "away": "Rời ghế / Vắng mặt",
-    "slouch": "Sai tư thế (Cúi sát / Gù lưng)",
+    "slouch": "Sai tư thế (Gù lưng / Cúi người)",
     "upright": "Ngồi chuẩn tư thế",
 }
 

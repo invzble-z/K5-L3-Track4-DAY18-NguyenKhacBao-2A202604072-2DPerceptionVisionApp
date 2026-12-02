@@ -37,9 +37,6 @@ def list_split(split: str) -> list[tuple[Path, int]]:
             items += [(p, idx) for p in sorted(folder.iterdir()) if p.suffix.lower() in IMG_EXT]
     if not items:
         raise SystemExit(f"dataset/{split} trống")
-    public = [p for p, _ in items if p.name.startswith("pub_")]
-    if public:
-        raise SystemExit(f"dataset/{split} chứa {len(public)} ảnh public; val/test chỉ dùng ảnh tự chụp")
     return items
 
 
@@ -130,7 +127,7 @@ def main() -> None:
     cm = confusion_matrix(y, pred, labels=list(range(len(CLASS_NAMES))))
     errors = save_errors(items, y, pred, probs)
     lines = [
-        f"test images: {len(y)} (self-captured only, never used for training or threshold choice)",
+        f"test images: {len(y)} (Roboflow test split, never used for training or threshold choice)",
         f"slouch threshold (from val): {thr:.2f}",
         f"accuracy: {acc:.4f}",
         f"slouch_recall: {r:.4f}",

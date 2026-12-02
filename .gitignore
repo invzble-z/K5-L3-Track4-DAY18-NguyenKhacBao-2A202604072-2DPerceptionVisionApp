@@ -7,3 +7,4 @@ runs/
 dataset/labels/*.cache
 /yolo26n.pt
 /PROGRESS.svg
+dataset/

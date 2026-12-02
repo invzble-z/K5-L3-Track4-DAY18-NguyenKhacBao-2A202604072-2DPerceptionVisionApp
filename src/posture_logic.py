@@ -64,7 +64,7 @@ class PostureAlertEngine:
                 raise KeyError(f"Missing probability for class '{cls_name}'")
 
         slouch_p = float(probs["slouch"])
-        away_p = float(probs["away"])
+        away_p = float(probs.get("away", 0.0))  # optional class; the public dataset has none
         upright_p = float(probs["upright"])
 
         # Safety-oriented operating point: trigger slouch when P(slouch) >= calibrated threshold

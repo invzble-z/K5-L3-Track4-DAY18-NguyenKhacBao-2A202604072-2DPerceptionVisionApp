@@ -1,0 +1,9 @@
+source zip: Sitting Posture Classification.v1-1.folder.zip
+raw counts: train=5913, test=92, val=182
+review (dataset_review.csv): val dropped 33, relabeled 0, kept 149 (1/source); test dropped 26, relabeled 1, kept 66 (1/source)
+orientation: detected rotations {0: 3177, 90: 686, 180: 941, 270: 689}, rejected (conf<0.8) 420
+train after one-copy-per-source: 657
+near-duplicates of val/test removed from train (dHash<=6): 33
+final train: {'slouch': 306, 'upright': 318}
+final val: {'slouch': 72, 'upright': 77}
+final test: {'slouch': 31, 'upright': 35}
