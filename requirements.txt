@@ -1,0 +1,7 @@
+# CPU build of torch: uv pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.3
+torchvision>=0.18
+opencv-python>=4.9
+pillow
+numpy
+scikit-learn
